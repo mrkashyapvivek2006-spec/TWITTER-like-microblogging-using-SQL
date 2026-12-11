@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microblogging Platform</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+    <header>
+        <h1>MiniSocial</h1>
+        <p>Share your thoughts with the world.</p>
+    </header>
+
+    <main>
+        <section class="create-post">
+            <h2>Create a Post</h2>
+
+            <form method="POST" action="/">
+                <label for="user_id">Post as:</label>
+                <select name="user_id" id="user_id" required>
+                    {% for user in users %}
+                    <option value="{{ user.user_id }}">
+                        {{ user.username }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="content">What's on your mind?</label>
+                <textarea
+                    id="content"
+                    name="content"
+                    maxlength="280"
+                    placeholder="Write your post..."
+                    required></textarea>
+
+                <button type="submit">Publish Post</button>
+            </form>
+        </section>
+
+        <section class="feed">
+            <h2>Home Feed</h2>
+
+            {% for post in posts %}
+            <article class="post">
+                <h3>@{{ post.username }}</h3>
+                <p>{{ post.content }}</p>
+                <small>
+                    Post ID: {{ post.post_id }} |
+                    {{ post.created_at }}
+                </small>
+            </article>
+            {% else %}
+            <p>No posts yet. Create the first post!</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
